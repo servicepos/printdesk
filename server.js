@@ -255,7 +255,6 @@ function sleep(ms) {
 
 async function getBamdeskDevice(storeSettings) {
 
-	console.log('hest');
 	const status = await getStatus();
 
 	return fetch(`${config.bamdesk_url}/bamdesk/deviceInfo/${storeSettings.store.id}/${status.deviceid}`, {method: 'GET'})
