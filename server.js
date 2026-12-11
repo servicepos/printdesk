@@ -239,8 +239,8 @@ async function getStoreAndDeviceSettingsLoop() {
 			}
 		}
 
-		// Gets bamdesk device for the store
-		if (apitoken && storeSettings){
+		// Gets bamdesk device for the store, only if bamdesk is enabled in the store configs
+		if (apitoken && storeSettings && storeSettings.configs.some(c => c.key === 'bamdesk_enabled' && c.value === '1')){
 			await getBamdeskDevice(storeSettings);
 		}
 
